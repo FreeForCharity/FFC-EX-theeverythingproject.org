@@ -37,7 +37,7 @@ body {
 }
 
 body {
-  font-family: var(--font-faustina), serif !important;
+  font-family: var(--font-lora), serif !important;
   background: var(--color-paper);
   color: var(--color-ink);
 }
@@ -82,8 +82,16 @@ body {
 #courier-font {
   font-family: ui-monospace, 'Courier New', monospace !important;
 }
-#faustina-font {
+#faustina-font,
+.faustina-font {
   font-family: var(--font-faustina), serif !important;
+}
+
+/* The charity's own site sets buttons and small headings in spaced Oswald capitals. */
+.etp-label {
+  font-family: var(--font-oswald), sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
 /* Screen reader only utility class for accessibility */

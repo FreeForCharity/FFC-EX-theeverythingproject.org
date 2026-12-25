@@ -13,6 +13,8 @@ import {
   faunaOne,
   montserrat,
   cinzel,
+  lora,
+  oswald,
 } from '@/lib/fonts'
 import { siteMetadata } from '@/lib/siteMetadata'
 import { CONSENT_MODE_BOOTSTRAP } from '@/lib/consent-mode'
@@ -81,6 +83,8 @@ export default function RootLayout({
           faunaOne.variable,
           montserrat.variable,
           cinzel.variable,
+          lora.variable,
+          oswald.variable,
         ].join(' ')}
         suppressHydrationWarning={true}
       >

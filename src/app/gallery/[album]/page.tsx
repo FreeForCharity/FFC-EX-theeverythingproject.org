@@ -4,6 +4,7 @@ import Link from 'next/link'
 import PhotoAlbum from '@/components/ui/PhotoAlbum'
 import { pageMetadata } from '@/lib/siteMetadata'
 import { siteConfig } from '@/lib/site.config'
+import PageBanner, { GALLERY_BANNER_ACTIONS } from '@/components/ui/PageBanner'
 import { GALLERY_ALBUMS, albumPhotos } from '@/lib/galleryAlbums'
 
 const ALBUMS = GALLERY_ALBUMS.filter((a) => a.href === `/gallery/${a.slug}`)
@@ -34,16 +35,14 @@ export default async function AlbumPage({ params }: { params: Promise<Params> })
 
   return (
     <main id="main-content" className="pb-[80px]">
-      <section className="bg-[#111827] text-white">
-        <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-          <h1 className="text-[32px] md:text-[40px] font-[700]" id="aria-font">
-            {album.label}
-          </h1>
-          <p className="mt-4 text-[17px] text-gray-200">
-            {album.photoCount} photos from {siteConfig.name}&apos;s work with {album.label}.
-          </p>
-        </div>
-      </section>
+      <PageBanner
+        title={album.label}
+        image="/images/theeverythingproject/crayon-drive/full/photo-10.jpg"
+        imageClassName="object-[50%_45%]"
+        actions={GALLERY_BANNER_ACTIONS}
+      >
+        {album.photoCount} photos from {siteConfig.name}&apos;s work with {album.label}.
+      </PageBanner>
 
       <section className="max-w-5xl mx-auto px-4 py-14">
         <PhotoAlbum photos={albumPhotos(album)} />
