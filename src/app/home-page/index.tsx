@@ -38,7 +38,7 @@ const PROGRAM_AREAS: readonly ProgramArea[] = [
   },
 ]
 
-const IMAGES = '/images/theeverythingproject'
+const IMAGES = assetPath('/images/theeverythingproject')
 const LABEL_LINK = 'etp-label inline-block rounded-full px-8 py-4 text-[16px] transition-colors'
 
 const HomePage: React.FC = () => {
@@ -47,7 +47,7 @@ const HomePage: React.FC = () => {
       {/* Hero */}
       <section id="hero" className="relative isolate overflow-hidden bg-[#222120] text-white">
         <img
-          src={assetPath(`${IMAGES}/albums/idjwi/photo-12.jpg`)}
+          src={`${IMAGES}/albums/idjwi/photo-12.jpg`}
           alt=""
           fetchPriority="high"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_40%]"
@@ -97,7 +97,7 @@ const HomePage: React.FC = () => {
         </div>
         <div className="relative mx-auto mt-2 h-[240px] max-w-[1080px] md:h-[340px]">
           <img
-            src={assetPath(`${IMAGES}/albums/minova/photo-17.jpg`)}
+            src={`${IMAGES}/albums/minova/photo-17.jpg`}
             alt="Children in the Minova camp waving to visitors"
             loading="lazy"
             className="h-full w-full object-cover object-[50%_70%]"
@@ -118,7 +118,7 @@ const HomePage: React.FC = () => {
               <li key={item.label} className="w-[calc(50%-2px)] sm:w-[246px]">
                 <Link href={item.href} className="block hover:opacity-85">
                   <img
-                    src={assetPath(`${IMAGES}/gallery/${item.cover}`)}
+                    src={`${IMAGES}/gallery/${item.cover}`}
                     alt=""
                     className="aspect-[246/138] w-full object-cover"
                     loading="lazy"
@@ -153,7 +153,7 @@ const HomePage: React.FC = () => {
               <div key={program.title} className="text-center">
                 {program.icon ? (
                   <img
-                    src={assetPath(`${IMAGES}/${program.icon}`)}
+                    src={`${IMAGES}/${program.icon}`}
                     alt=""
                     className="mx-auto h-16 w-16 object-contain"
                     loading="lazy"
@@ -188,7 +188,7 @@ const HomePage: React.FC = () => {
               <LiteYouTubeEmbed
                 videoId="eNO83azoVyk"
                 title="Christmas at JVA Orphanage"
-                thumbnail={assetPath(`${IMAGES}/jva-christmas-video.jpg`)}
+                thumbnail={`${IMAGES}/jva-christmas-video.jpg`}
               />
               <h2 className="mt-3 text-center text-[18px] font-[700] text-[#333]">
                 Christmas at JVA Orphanage
@@ -205,7 +205,7 @@ const HomePage: React.FC = () => {
         className="relative isolate overflow-hidden bg-[#222120] pb-[60px] pt-[30px] text-white"
       >
         <img
-          src={assetPath(`${IMAGES}/albums/minova/photo-01.jpg`)}
+          src={`${IMAGES}/albums/minova/photo-01.jpg`}
           alt=""
           loading="lazy"
           className="absolute inset-0 -z-20 h-full w-full object-cover"
