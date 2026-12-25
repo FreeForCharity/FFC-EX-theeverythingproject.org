@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 
 import DonationPage from '../../src/app/donation/page'
 import { siteConfig } from '../../src/lib/site.config'
@@ -29,5 +29,16 @@ describe('Donation page', () => {
     expect(
       screen.getByRole('heading', { name: /Online donations aren.t available/ })
     ).toBeInTheDocument()
+  })
+
+  it('explains what to do when PayPal cannot load', async () => {
+    paypal.clientId = 'test-id'
+    render(<DonationPage />)
+    const sdk = document.querySelector('script[src*="paypal.com/sdk/js"]')
+    fireEvent.error(sdk as HTMLScriptElement)
+    expect(
+      await screen.findByRole('heading', { name: /PayPal donation form didn.t load/ })
+    ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Email us to donate' })).toBeInTheDocument()
   })
 })
