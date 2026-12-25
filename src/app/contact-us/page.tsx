@@ -34,7 +34,7 @@ export default function ContactUsPage() {
           </p>
           <a
             href={mailtoHref()}
-            className="inline-block break-all rounded-full bg-white px-8 py-4 text-[17px] font-[700] text-[#005f91] transition-colors hover:bg-gray-100"
+            className="inline-block break-all rounded-full bg-white px-5 py-4 text-[15px] sm:px-8 sm:text-[17px] font-[700] text-[#005f91] transition-colors hover:bg-gray-100"
           >
             {siteConfig.contactEmail}
           </a>

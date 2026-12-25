@@ -27,8 +27,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 1 */}
           <ol className="list-decimal list-inside pb-[1em]">
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Introduction</strong>
               </h2>
             </li>
@@ -53,8 +53,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 2 */}
           <ol className="list-decimal list-inside pb-[1em]" start={2}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Who We Are, and How This Site Is Provided</strong>
               </h2>
             </li>
@@ -70,8 +70,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 3 */}
           <ol className="list-decimal list-inside pb-[1em]" start={3}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Information We Collect</strong>
               </h2>
             </li>
@@ -108,8 +108,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 4 */}
           <ol className="list-decimal list-inside pb-[1em]" start={4}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>How We Use Your Information</strong>
               </h2>
             </li>
@@ -131,8 +131,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 5 */}
           <ol className="list-decimal list-inside pb-[1em]" start={5}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Who We Share Your Data With</strong>
               </h2>
             </li>
@@ -155,8 +155,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 6 */}
           <ol className="list-decimal list-inside pb-[1em]" start={6}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Data Retention</strong>
               </h2>
             </li>
@@ -169,8 +169,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 7 */}
           <ol className="list-decimal list-inside pb-[1em]" start={7}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Your Rights Over Your Data</strong>
               </h2>
             </li>
@@ -207,8 +207,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 8 */}
           <ol className="list-decimal list-inside pb-[1em]" start={8}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Your Rights in the European Union, United Kingdom, and EEA (GDPR)</strong>
               </h2>
             </li>
@@ -251,8 +251,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 9 */}
           <ol className="list-decimal list-inside pb-[1em]" start={9}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Your California Privacy Rights (CCPA/CPRA)</strong>
               </h2>
             </li>
@@ -289,8 +289,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 10 */}
           <ol className="list-decimal list-inside pb-[1em]" start={10}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Security Measures</strong>
               </h2>
             </li>
@@ -321,8 +321,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 11 */}
           <ol className="list-decimal list-inside pb-[1em]" start={11}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Third-Party Links</strong>
               </h2>
             </li>
@@ -336,8 +336,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 12 */}
           <ol className="list-decimal list-inside pb-[1em]" start={12}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Children’s Privacy</strong>
               </h2>
             </li>
@@ -359,8 +359,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 13 */}
           <ol className="list-decimal list-inside pb-[1em]" start={13}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>International Data Transfers</strong>
               </h2>
             </li>
@@ -383,8 +383,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 14 */}
           <ol className="list-decimal list-inside pb-[1em]" start={14}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Changes to This Privacy Policy</strong>
               </h2>
             </li>
@@ -406,8 +406,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 15 */}
           <ol className="list-decimal list-inside pb-[1em]" start={15}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Contact Us</strong>
               </h2>
             </li>
@@ -419,8 +419,8 @@ export default function PrivacyPolicy() {
 
           {/* Section 16 */}
           <ol className="list-decimal list-inside pb-[1em]" start={16}>
-            <li>
-              <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+            <li className="text-[26px] leading-[26px] font-[700] text-[#333]">
+              <h2 className="inline text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
                 <strong>Additional Information</strong>
               </h2>
             </li>

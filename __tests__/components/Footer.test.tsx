@@ -27,7 +27,9 @@ describe('Footer component', () => {
 
   it('displays the EIN and the 501(c)(3) clause', () => {
     render(<Footer />)
-    expect(screen.getByText(`${siteConfig.name} EIN: ${siteConfig.ein}`)).toBeInTheDocument()
+    expect(screen.getByText(siteConfig.ein).parentElement).toHaveTextContent(
+      `${siteConfig.name} EIN: ${siteConfig.ein}`
+    )
     expect(screen.getByText(/a US 501c3 Non Profit/)).toBeInTheDocument()
   })
 
