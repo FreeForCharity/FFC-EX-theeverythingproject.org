@@ -207,9 +207,8 @@ export const siteConfig: SiteConfig = {
     'The Everything Project implements essential humanitarian aid, education, farming, and infrastructure programs for vulnerable and at-risk people on the Isle Idjwi and around Lake Kivu in the Democratic Republic of the Congo.',
   shortDescription:
     'Humanitarian aid, education, and development programs for vulnerable communities on the Isle Idjwi, DR Congo.',
-  // No public/CNAME yet: sitePath()/siteUrl() append the repo-name basePath,
-  // so `url` stays the bare Pages origin.
-  url: 'https://freeforcharity.github.io',
+  // Must match public/CNAME.
+  url: 'https://theeverythingproject.org',
   twitterHandle: '@TheEver09371964',
   contactEmail: 'everythingprojectusa@gmail.com',
   keywords: [

@@ -33,10 +33,10 @@ export default function CookiePolicy() {
             <strong>This website sets no cookies of its own</strong>
           </h2>
           <p className={text}>
-            Cookies are small text files that a website can place on your device. The{' '}
-            {siteConfig.name} website does not place any. It has no analytics, advertising or social
-            media tracking, no sign-in, no visitor comments and no forms that send your details from
-            the page. That is why you see no cookie banner here.
+            Cookies are small text files that a website can place on your device. This website does
+            not place any. It has no analytics, advertising or social media tracking, no sign-in, no
+            visitor comments and no forms that send your details from the page. That is why you see
+            no cookie banner here.
           </p>
 
           <h2 className={heading}>

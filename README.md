@@ -76,20 +76,17 @@ The live source site's own footer publishes the EIN `85-4043819`, and ProPublica
 a 501(c)(3) (Everything Project, Stratham NH, ruling 2022-01). The footer therefore shows the EIN
 and the "a US 501c3 Non Profit" clause (`ein` and `taxStatusLabel` in `src/lib/site.config.ts`).
 
-No Candid/GuideStar profile has been provided, so both GuideStar URLs are empty and `guidestar`
-is listed in `siteConfig.pending`: the footer shows "Awaiting information from the charity"
-instead of a seal. Fill in the URLs and remove the entry once the charity supplies its profile.
+The footer links to the charity's Candid profile (`guidestar.directProfileUrl`). Its seal has
+expired, so no seal is shown.
 
 ## Deployment
 
-Deployed to the **default GitHub Pages URL**
-(https://freeforcharity.github.io/FFC-EX-theeverythingproject.org/) — no custom domain, no DNS
-changes. Cutover is separately gated.
+Deployed to GitHub Pages at <https://theeverythingproject.org/> (`public/CNAME`).
 
 - `CI - Build and Test` (`ci.yml`) — format, lint, unit tests, build, and sharded Playwright E2E
   on every PR/push.
 - `Deploy to GitHub Pages` (`deploy.yml`) runs after CI succeeds on `main`.
-- `Lighthouse CI` (`lighthouse.yml`) audits the deployed site under the repo subpath.
+- `Lighthouse CI` (`lighthouse.yml`) audits the deployed site.
 - `FFC Drift Check` (`drift-check.yml`) enforces the footer-only template's best-practice rules
   (kebab-case routes, `assetPath()` usage, security.txt/CSP sync, the shared SiteConfig contract).
 
