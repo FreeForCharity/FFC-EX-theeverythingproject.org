@@ -17,16 +17,10 @@ export default function DonationPage() {
   const mailtoHref = `mailto:${siteConfig.contactEmail}?subject=${subject}`
   const paypal = siteConfig.integrations.paypal
 
-  const unavailable = (
+  const emailInstead = (heading: string, message: string) => (
     <div className="rounded-xl border border-gray-200 p-8 text-center">
-      <h2 className="text-[22px] font-[700] text-[#111827] mb-3">
-        Online donations aren&apos;t available on this site right now
-      </h2>
-      <p className="text-[15px] leading-[24px] text-[#555] mb-6">
-        {siteConfig.name} is in the process of moving to a new, secure website and its online
-        donation processor is temporarily offline. To make a donation today, please reach out
-        directly and we&apos;ll help you get it done.
-      </p>
+      <h2 className="text-[22px] font-[700] text-[#111827] mb-3">{heading}</h2>
+      <p className="text-[15px] leading-[24px] text-[#555] mb-6">{message}</p>
       <a
         href={mailtoHref}
         className="etp-label inline-block rounded-full bg-[#ce1020] px-8 py-4 text-[16px] text-white hover:bg-[#a80d1a] transition-colors"
@@ -58,10 +52,16 @@ export default function DonationPage() {
             currency={paypal.currency}
             charityName={siteConfig.name}
             emailHref={mailtoHref}
-            fallback={unavailable}
+            fallback={emailInstead(
+              "The PayPal donation form didn't load",
+              "An ad blocker or a network filter can stop PayPal from loading. Please reload this page or try another browser. You can also email or call us, and we'll help you donate."
+            )}
           />
         ) : (
-          unavailable
+          emailInstead(
+            "Online donations aren't available right now",
+            "Please email or call us, and we'll help you donate."
+          )
         )}
 
         <p className="mt-8 text-center text-[14px] text-[#777]">
