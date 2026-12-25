@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/siteMetadata'
 import Link from 'next/link'
+import { assetPath } from '@/lib/assetPath'
 import { siteConfig } from '@/lib/site.config'
+import PageBanner, { GALLERY_BANNER_ACTIONS } from '@/components/ui/PageBanner'
 import PhotoAlbum from '@/components/ui/PhotoAlbum'
 import { CRAYON_DRIVE_ALBUM, albumPhotos } from '@/lib/galleryAlbums'
 
@@ -14,17 +16,15 @@ export const metadata: Metadata = pageMetadata({
 export default function CrayonDrivePhotoAlbumPage() {
   return (
     <main id="main-content" className="pb-[80px]">
-      <section className="bg-[#111827] text-white">
-        <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-          <h1 className="text-[32px] md:text-[40px] font-[700]" id="aria-font">
-            Crayon Drive Photo Album
-          </h1>
-          <p className="mt-4 text-[17px] text-gray-200">
-            Photos from {siteConfig.name}&apos;s Crayon Drive, supplying school children on Idjwi
-            with supplies for the classroom.
-          </p>
-        </div>
-      </section>
+      <PageBanner
+        title="Crayon Drive Photo Album"
+        image={assetPath('/images/theeverythingproject/crayon-drive/full/photo-10.jpg')}
+        imageClassName="object-[50%_45%]"
+        actions={GALLERY_BANNER_ACTIONS}
+      >
+        Photos from {siteConfig.name}&apos;s Crayon Drive, supplying school children on Idjwi with
+        supplies for the classroom.
+      </PageBanner>
 
       <section className="max-w-5xl mx-auto px-4 py-14">
         <PhotoAlbum photos={albumPhotos(CRAYON_DRIVE_ALBUM)} />

@@ -163,7 +163,7 @@ type DonationFormProps = {
 type Receipt = { name: string; amount: string; transactionId: string }
 
 const inputClass =
-  'mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-[15px] text-[#111827] focus:border-[#ff6900] focus:outline-none focus:ring-2 focus:ring-[#ff6900]/40 aria-[invalid=true]:border-red-600'
+  'mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-[15px] text-[#111827] focus:border-[#ce1020] focus:outline-none focus:ring-2 focus:ring-[#ce1020]/40 aria-[invalid=true]:border-red-600'
 
 const DonationForm: React.FC<DonationFormProps> = ({
   clientId,
@@ -426,7 +426,7 @@ const DonationForm: React.FC<DonationFormProps> = ({
       </form>
       <p className="mt-6 text-center text-[14px] text-[#777]">
         Prefer another way to give?{' '}
-        <a href={emailHref} className="underline hover:text-[#ff6900]">
+        <a href={emailHref} className="underline hover:text-[#ce1020]">
           Email us
         </a>
         .

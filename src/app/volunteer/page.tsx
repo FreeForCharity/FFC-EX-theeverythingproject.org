@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/siteMetadata'
+import { assetPath } from '@/lib/assetPath'
 import { siteConfig } from '@/lib/site.config'
+import PageBanner, { BANNER_TAN, BANNER_YELLOW } from '@/components/ui/PageBanner'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Volunteer',
@@ -19,19 +21,20 @@ export default function VolunteerPage() {
 
   return (
     <main id="main-content" className="pb-[80px]">
-      <section className="bg-[#111827] text-white">
-        <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-          <h1 className="text-[32px] md:text-[40px] font-[700]" id="aria-font">
-            Become a Volunteer
-          </h1>
-          <p className="mt-4 text-[17px] text-gray-200">
-            {siteConfig.name} relies on volunteers to help with promotion, program support, and
-            professional expertise for our work on the Isle Idjwi.
-          </p>
-        </div>
-      </section>
+      <PageBanner
+        title="Volunteer"
+        image={assetPath('/images/theeverythingproject/albums/idjwi/photo-01.jpg')}
+        imageClassName="object-[50%_45%]"
+        actions={[
+          { label: 'Become a Volunteer', href: '#form', className: BANNER_TAN },
+          { label: 'Make a Donation', href: '/donation', className: BANNER_YELLOW },
+        ]}
+      >
+        {siteConfig.name} relies on volunteers to help with promotion, program support, and
+        professional expertise for our work on the Isle Idjwi.
+      </PageBanner>
 
-      <section className="max-w-xl mx-auto px-4 py-14 text-center" id="aria-font">
+      <section id="form" className="scroll-mt-20 max-w-xl mx-auto px-4 py-14 text-center">
         <div className="rounded-xl border border-gray-200 p-8">
           <h2 className="text-[20px] font-[700] text-[#111827] mb-4">
             Tell us how you&apos;d like to help
@@ -52,7 +55,7 @@ export default function VolunteerPage() {
           </ul>
           <a
             href={mailtoHref}
-            className="inline-block rounded-full bg-[#ff6900] px-8 py-3 text-[16px] font-[700] text-white hover:bg-orange-600 transition-colors"
+            className="etp-label inline-block rounded-full bg-[#ce1020] px-8 py-4 text-[16px] text-white hover:bg-[#a80d1a] transition-colors"
           >
             Email us to volunteer
           </a>

@@ -14,12 +14,15 @@ describe('Footer component', () => {
     expect(footer).toBeInTheDocument()
   })
 
-  it('shows a GuideStar placeholder, and no seal or profile link, while GuideStar is pending', () => {
+  it("links the charity's own Candid profile and shows no expired seal", () => {
     render(<Footer />)
     expect(screen.getByText('Endorsements')).toBeInTheDocument()
-    expect(screen.getByText('GuideStar / Candid Profile')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Direct GuideStar Profile Link' })).toHaveAttribute(
+      'href',
+      'https://app.candid.org/profile/14003125'
+    )
     expect(screen.queryByAltText('GuideStar Platinum Seal of Transparency')).not.toBeInTheDocument()
-    expect(screen.queryByText('Direct GuideStar Profile Link')).not.toBeInTheDocument()
+    expect(screen.queryByText(PENDING_TEXT)).toBeNull()
   })
 
   it('displays the EIN and the 501(c)(3) clause', () => {

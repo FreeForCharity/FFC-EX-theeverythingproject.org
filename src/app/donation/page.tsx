@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/siteMetadata'
 import Link from 'next/link'
+import { assetPath } from '@/lib/assetPath'
 import { siteConfig } from '@/lib/site.config'
+import PageBanner from '@/components/ui/PageBanner'
 import DonationForm from '@/components/donation-form'
 
 export const metadata: Metadata = pageMetadata({
@@ -27,7 +29,7 @@ export default function DonationPage() {
       </p>
       <a
         href={mailtoHref}
-        className="inline-block rounded-full bg-[#ff6900] px-8 py-3 text-[16px] font-[700] text-white hover:bg-orange-600 transition-colors"
+        className="etp-label inline-block rounded-full bg-[#ce1020] px-8 py-4 text-[16px] text-white hover:bg-[#a80d1a] transition-colors"
       >
         Email us to donate
       </a>
@@ -40,19 +42,16 @@ export default function DonationPage() {
 
   return (
     <main id="main-content" className="pb-[80px]">
-      <section className="bg-[#111827] text-white">
-        <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-          <h1 className="text-[32px] md:text-[40px] font-[700]" id="aria-font">
-            Make a Donation
-          </h1>
-          <p className="mt-4 text-[17px] text-gray-200">
-            Every gift helps fund essential programs, humanitarian aid, and development on the Isle
-            Idjwi for vulnerable and at-risk people around Lake Kivu.
-          </p>
-        </div>
-      </section>
+      <PageBanner
+        title="Make a Donation"
+        image={assetPath('/images/theeverythingproject/albums/jva/photo-05.jpg')}
+        imageClassName="object-[50%_35%]"
+      >
+        Every gift helps fund essential programs, humanitarian aid, and development on the Isle
+        Idjwi for vulnerable and at-risk people around Lake Kivu.
+      </PageBanner>
 
-      <section className="max-w-2xl mx-auto px-4 py-14" id="aria-font">
+      <section className="max-w-2xl mx-auto px-4 py-14">
         {paypal.clientId ? (
           <DonationForm
             clientId={paypal.clientId}
@@ -67,11 +66,11 @@ export default function DonationPage() {
 
         <p className="mt-8 text-center text-[14px] text-[#777]">
           Want to help another way?{' '}
-          <Link href="/volunteer" className="underline hover:text-[#ff6900]">
+          <Link href="/volunteer" className="underline hover:text-[#ce1020]">
             Volunteer with us
           </Link>{' '}
           or{' '}
-          <Link href="/contact-us" className="underline hover:text-[#ff6900]">
+          <Link href="/contact-us" className="underline hover:text-[#ce1020]">
             get in touch
           </Link>
           .

@@ -247,9 +247,10 @@ export const siteConfig: SiteConfig = {
     },
   ],
   taxStatusLabel: 'a US 501c3 Non Profit',
+  // Candid's own record for EIN 85-4043819. No seal: the last one has expired.
   guidestar: {
     profileUrl: '',
-    directProfileUrl: '',
+    directProfileUrl: 'https://app.candid.org/profile/14003125',
   },
   supportedBy: {
     name: 'Free For Charity',
@@ -262,7 +263,7 @@ export const siteConfig: SiteConfig = {
 
   // Footer-standard fields still awaiting the charity; each renders a visible
   // 'awaiting information' placeholder until it is filled in.
-  pending: ['guidestar', 'team'],
+  pending: ['team'],
   // The live site's Forminator PayPal field (form 479) used this app.
   integrations: {
     paypal: {

@@ -61,7 +61,7 @@ export default function PhotoAlbum({ photos }: { photos: readonly Photo[] }) {
             key={photo.src}
             type="button"
             aria-label={`Open ${photo.alt}`}
-            className="overflow-hidden rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6900]"
+            className="overflow-hidden rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ce1020]"
             onClick={(e) => {
               openerRef.current = e.currentTarget
               setOpenIndex(i)
