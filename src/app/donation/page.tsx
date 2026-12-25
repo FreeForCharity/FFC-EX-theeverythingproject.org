@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/siteMetadata'
 import Link from 'next/link'
+import { assetPath } from '@/lib/assetPath'
 import { siteConfig } from '@/lib/site.config'
 import PageBanner from '@/components/ui/PageBanner'
 import DonationForm from '@/components/donation-form'
@@ -43,7 +44,7 @@ export default function DonationPage() {
     <main id="main-content" className="pb-[80px]">
       <PageBanner
         title="Make a Donation"
-        image="/images/theeverythingproject/albums/jva/photo-05.jpg"
+        image={assetPath('/images/theeverythingproject/albums/jva/photo-05.jpg')}
         imageClassName="object-[50%_35%]"
       >
         Every gift helps fund essential programs, humanitarian aid, and development on the Isle

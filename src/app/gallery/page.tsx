@@ -17,7 +17,7 @@ export default function GalleryPage() {
     <main id="main-content" className="pb-[80px]">
       <PageBanner
         title="Our Project Gallery"
-        image="/images/theeverythingproject/crayon-drive/full/photo-10.jpg"
+        image={assetPath('/images/theeverythingproject/crayon-drive/full/photo-10.jpg')}
         imageClassName="object-[50%_45%]"
         actions={GALLERY_BANNER_ACTIONS}
       />

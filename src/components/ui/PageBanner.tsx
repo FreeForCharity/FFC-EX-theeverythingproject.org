@@ -1,6 +1,5 @@
 import React from 'react'
 import Link from 'next/link'
-import { assetPath } from '@/lib/assetPath'
 import SectionCurve from '@/components/ui/SectionCurve'
 
 type BannerAction = { label: string; href: string; className: string }
@@ -31,7 +30,7 @@ const PageBanner: React.FC<PageBannerProps> = ({
 }) => (
   <section className="relative isolate overflow-hidden bg-[#222120] text-white">
     <img
-      src={assetPath(image)}
+      src={image}
       alt=""
       fetchPriority="high"
       className={`absolute inset-0 -z-20 h-full w-full object-cover ${imageClassName}`}

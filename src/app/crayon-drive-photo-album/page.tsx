@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/siteMetadata'
 import Link from 'next/link'
+import { assetPath } from '@/lib/assetPath'
 import { siteConfig } from '@/lib/site.config'
 import PageBanner, { GALLERY_BANNER_ACTIONS } from '@/components/ui/PageBanner'
 import PhotoAlbum from '@/components/ui/PhotoAlbum'
@@ -17,7 +18,7 @@ export default function CrayonDrivePhotoAlbumPage() {
     <main id="main-content" className="pb-[80px]">
       <PageBanner
         title="Crayon Drive Photo Album"
-        image="/images/theeverythingproject/crayon-drive/full/photo-10.jpg"
+        image={assetPath('/images/theeverythingproject/crayon-drive/full/photo-10.jpg')}
         imageClassName="object-[50%_45%]"
         actions={GALLERY_BANNER_ACTIONS}
       >

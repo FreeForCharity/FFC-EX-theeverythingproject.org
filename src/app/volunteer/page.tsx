@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/siteMetadata'
+import { assetPath } from '@/lib/assetPath'
 import { siteConfig } from '@/lib/site.config'
 import PageBanner, { BANNER_TAN, BANNER_YELLOW } from '@/components/ui/PageBanner'
 
@@ -22,7 +23,7 @@ export default function VolunteerPage() {
     <main id="main-content" className="pb-[80px]">
       <PageBanner
         title="Volunteer"
-        image="/images/theeverythingproject/albums/idjwi/photo-01.jpg"
+        image={assetPath('/images/theeverythingproject/albums/idjwi/photo-01.jpg')}
         imageClassName="object-[50%_45%]"
         actions={[
           { label: 'Become a Volunteer', href: '#form', className: BANNER_TAN },

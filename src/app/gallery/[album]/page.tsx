@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import PhotoAlbum from '@/components/ui/PhotoAlbum'
 import { pageMetadata } from '@/lib/siteMetadata'
+import { assetPath } from '@/lib/assetPath'
 import { siteConfig } from '@/lib/site.config'
 import PageBanner, { GALLERY_BANNER_ACTIONS } from '@/components/ui/PageBanner'
 import { GALLERY_ALBUMS, albumPhotos } from '@/lib/galleryAlbums'
@@ -37,7 +38,7 @@ export default async function AlbumPage({ params }: { params: Promise<Params> })
     <main id="main-content" className="pb-[80px]">
       <PageBanner
         title={album.label}
-        image="/images/theeverythingproject/crayon-drive/full/photo-10.jpg"
+        image={assetPath('/images/theeverythingproject/crayon-drive/full/photo-10.jpg')}
         imageClassName="object-[50%_45%]"
         actions={GALLERY_BANNER_ACTIONS}
       >

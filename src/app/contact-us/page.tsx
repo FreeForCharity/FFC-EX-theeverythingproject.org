@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/siteMetadata'
+import { assetPath } from '@/lib/assetPath'
 import { mailtoHref, siteConfig } from '@/lib/site.config'
 import PageBanner, { BANNER_BLUE, BANNER_YELLOW } from '@/components/ui/PageBanner'
 
@@ -14,7 +15,7 @@ export default function ContactUsPage() {
     <main id="main-content" className="pb-[80px]">
       <PageBanner
         title="Contact Us"
-        image="/images/theeverythingproject/albums/idjwi/photo-14.jpg"
+        image={assetPath('/images/theeverythingproject/albums/idjwi/photo-14.jpg')}
         imageClassName="object-[50%_20%]"
         actions={[
           { label: 'Send a Message', href: '#message', className: BANNER_YELLOW },
