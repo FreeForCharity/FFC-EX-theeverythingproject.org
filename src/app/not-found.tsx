@@ -32,8 +32,7 @@ export default function NotFound() {
             is wrong with your browser and no action is needed on your side.
           </p>
           <p className="mb-[30px] text-[14px] font-[500] leading-[25px] text-[#666]">
-            Head back to the {siteConfig.name} home page to keep exploring, or use one of the links
-            below.
+            Head back to our home page to keep exploring, or use one of the links below.
           </p>
 
           <ul className="list-disc pl-[40px] pb-[23px] leading-[26px] mb-[30px] space-y-[10px] text-[14px]">
