@@ -50,12 +50,15 @@ describe('siteConfig contract', () => {
     // canonical SiteConfig (guidestar.profileUrl / directProfileUrl,
     // phone.display / phone.tel, addresses[].mapUrl, supportedBy.hubUrl).
     // The EIN is published on the charity's own site and ProPublica confirms
-    // it as a 501(c)(3). No Candid/GuideStar profile has been provided, so
-    // both GuideStar URLs stay empty and 'guidestar' is pending.
+    // it as a 501(c)(3). Candid lists the charity under the same EIN, but its
+    // seal has expired, so only the direct profile link is set.
     expect(siteConfig.ein).toBe('85-4043819')
     expect(siteConfig.taxStatusLabel).toBe('a US 501c3 Non Profit')
-    expect(siteConfig.guidestar).toEqual({ profileUrl: '', directProfileUrl: '' })
-    expect(siteConfig.pending).toEqual(['guidestar', 'team'])
+    expect(siteConfig.guidestar).toEqual({
+      profileUrl: '',
+      directProfileUrl: 'https://app.candid.org/profile/14003125',
+    })
+    expect(siteConfig.pending).toEqual(['team'])
     expect(siteConfig.phone).toEqual({
       display: '(978) 254-3327',
       tel: '9782543327',

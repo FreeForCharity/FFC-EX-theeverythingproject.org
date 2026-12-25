@@ -42,6 +42,7 @@ test.describe('Google Tag Manager Integration', () => {
   })
 
   test('should load GTM script with correct ID', async ({ page }) => {
+    test.skip(!testConfig.googleTagManager.configured, 'no analytics container for this site yet')
     await page.goto('/')
     await waitForGtmScript(page)
 
@@ -54,6 +55,7 @@ test.describe('Google Tag Manager Integration', () => {
   })
 
   test('should have GTM noscript fallback in body', async ({ page }) => {
+    test.skip(!testConfig.googleTagManager.configured, 'no analytics container for this site yet')
     await page.goto('/')
 
     // The noscript iframe is rendered server-side (not lazy-loaded)
@@ -78,6 +80,7 @@ test.describe('Google Tag Manager Integration', () => {
   })
 
   test('should load GTM script after page interaction', async ({ page }) => {
+    test.skip(!testConfig.googleTagManager.configured, 'no analytics container for this site yet')
     await page.goto('/')
     await waitForGtmScript(page)
 
@@ -98,6 +101,7 @@ test.describe('Google Tag Manager Integration', () => {
   })
 
   test('should emit Google Consent Mode defaults before GTM starts', async ({ page }) => {
+    test.skip(!testConfig.googleTagManager.configured, 'no analytics container for this site yet')
     await page.goto('/')
     await waitForGtmScript(page)
     await waitForDataLayer(page)
@@ -171,6 +175,7 @@ test.describe('Google Tag Manager Integration', () => {
 
 test.describe('Google Tag Manager Configuration', () => {
   test('should load GTM script with configured ID', async ({ page }) => {
+    test.skip(!testConfig.googleTagManager.configured, 'no analytics container for this site yet')
     await page.goto('/')
     await waitForGtmScript(page)
 
