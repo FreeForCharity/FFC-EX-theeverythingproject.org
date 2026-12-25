@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { MANAGE_THIS_SITE_TEXT, manageThisSiteHref } from '@/lib/manage-this-site'
+import { GTM_ID } from '@/lib/analytics.config'
 import Link from 'next/link'
 import { Mail, Phone, MapPin, ArrowRight, Link2 } from 'lucide-react'
 
@@ -184,18 +185,20 @@ const Footer: React.FC = () => {
                   </Link>
                 </li>
               ))}
-              <li>
-                {/* Persistent consent re-entry point (withdrawing consent must
+              {GTM_ID.trim() !== '' && (
+                <li>
+                  {/* Persistent consent re-entry point (withdrawing consent must
                     stay as easy as giving it): reopens the preferences modal
                     the cookie-consent banner registers on window. */}
-                <button
-                  type="button"
-                  onClick={() => window.openCookiePreferences?.()}
-                  className="hover:underline text-[16px] font-[500]"
-                >
-                  Cookie Preferences
-                </button>
-              </li>
+                  <button
+                    type="button"
+                    onClick={() => window.openCookiePreferences?.()}
+                    className="hover:underline text-[16px] font-[500]"
+                  >
+                    Cookie Preferences
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
         </div>

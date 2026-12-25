@@ -1,6 +1,7 @@
 import './globals.css'
 import SiteNav from './../components/site-nav'
 import Footer from './../components/footer'
+import { GTM_ID } from '@/lib/analytics.config'
 import CookieConsent from './../components/cookie-consent'
 import GoogleTagManager, { GoogleTagManagerNoScript } from './../components/google-tag-manager'
 import { siteConfig } from '@/lib/site.config'
@@ -96,7 +97,8 @@ export default function RootLayout({
         {/* <PopupProvider> */}
         {children}
         <Footer />
-        <CookieConsent />
+        {/* No container, nothing to consent to: the notice returns with a GTM_ID. */}
+        {GTM_ID.trim() !== '' && <CookieConsent />}
         {/* <PopupsRootClient /> */}
         {/* </PopupProvider> */}
       </body>

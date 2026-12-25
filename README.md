@@ -61,10 +61,9 @@ is public.
 - **Fully localized assets**: the logo, hero images, and all 36 project-gallery/Crayon-Drive
   photos are served from this repository (`public/images/theeverythingproject/`) — no external
   asset hosts.
-- **Forms replaced**: the site's Forminator contact/volunteer forms and its Forminator donation form
-  (a PayPal payment field) have no backend once static. The Contact and Volunteer pages use
-  `mailto:` links instead; the Donation page explains that online giving isn't available yet and
-  links to email.
+- **Forms replaced**: the site's Forminator contact/volunteer forms have no backend once static, so
+  the Contact and Volunteer pages use `mailto:` links instead. The Donation page keeps online giving
+  through PayPal's own payment button, and offers email if that button can't load.
 - **Dropped (dormant/placeholder content)**: the four GiveWP dynamic pages (`donor-dashboard`,
   `donation-history`, `donation-confirmation`, `donation-failed`) rendered nothing but an unfilled
   shortcode and are meaningless without a live donation backend; the `hello-world` post is
