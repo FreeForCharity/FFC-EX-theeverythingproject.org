@@ -101,7 +101,10 @@ const Footer: React.FC = () => {
 
             <p>
               <span className="font-[500] text-[22px]">
-                {siteConfig.name} EIN: {isPending('ein') ? null : siteConfig.ein}
+                {siteConfig.name} EIN:{' '}
+                {isPending('ein') ? null : (
+                  <span className="whitespace-nowrap">{siteConfig.ein}</span>
+                )}
               </span>
               {isPending('ein') && <PendingNote />}
             </p>

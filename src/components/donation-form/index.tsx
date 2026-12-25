@@ -415,7 +415,7 @@ const DonationForm: React.FC<DonationFormProps> = ({
           })}
         </div>
 
-        <div className="mt-6 min-h-[48px]">
+        <div className="relative z-0 mt-6 min-h-[48px]">
           {status === 'loading' && (
             <p className="text-[14px] text-[#777]" role="status">
               Loading PayPal…
