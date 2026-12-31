@@ -158,6 +158,7 @@ test.describe('Post-deploy smoke tests', () => {
   })
 
   test('GTM loads and dataLayer is available', async ({ page }) => {
+    test.skip(!testConfig.googleTagManager.configured, 'no analytics container for this site yet')
     await page.goto('./')
 
     // Wait for lazy-loaded GTM script (strategy="lazyOnload")

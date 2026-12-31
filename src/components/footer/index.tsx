@@ -1,6 +1,8 @@
 'use client'
 
 import React from 'react'
+import { MANAGE_THIS_SITE_TEXT, manageThisSiteHref } from '@/lib/manage-this-site'
+import { GTM_ID } from '@/lib/analytics.config'
 import Link from 'next/link'
 import { Mail, Phone, MapPin, ArrowRight, Link2 } from 'lucide-react'
 
@@ -15,7 +17,7 @@ import { PENDING_TEXT, isPending, mailtoHref, siteConfig } from '@/lib/site.conf
 // yet (see PendingField in site.config.ts). Plain text, never a link: a gap
 // in the standard should read as a call to action, not as a working control.
 function PendingNote() {
-  return <span className="block italic text-[15px] text-gray-300">{PENDING_TEXT}</span>
+  return <span className="block italic text-[15px] text-white">{PENDING_TEXT}</span>
 }
 
 // Maps a social link's label (as defined in siteConfig.social) to an icon.
@@ -34,15 +36,21 @@ const socialIconByLabel: Record<string, IconType | LucideIcon> = {
 
 const Footer: React.FC = () => {
   const currentYear = React.useMemo(() => new Date().getFullYear(), [])
+  const manageHref = manageThisSiteHref()
   const socialLinks = siteConfig.social.filter((social) => social.href)
   // A legal claim: rendered only when the organization actually holds it.
   const taxStatusLabel = siteConfig.taxStatusLabel.trim()
 
   return (
-    <footer className="bg-black text-white">
+    <footer className="faustina-font bg-[#ce1020] text-white">
       {/* Mission line: the footer renders on every page, so even a footer-only
           site states who the charity is and what it does everywhere. */}
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-12 text-center">
+        <img
+          src={assetPath('/images/theeverythingproject/logo-white.png')}
+          alt=""
+          className="mx-auto mb-4 h-[84px] w-auto"
+        />
         <p className="text-[28px] font-[500]">{siteConfig.name}</p>
         <p className="aria-font text-[18px] mt-2">{siteConfig.mission}</p>
       </div>
@@ -77,15 +85,15 @@ const Footer: React.FC = () => {
               <Link
                 href={siteConfig.guidestar.directProfileUrl}
                 className="group relative my-4 flex w-full max-w-[230px] items-center justify-between
-                  border-2 border-[#2ea3f2] bg-black px-5 py-2.5 text-[#2ea3f2]
-                  transition-all duration-300 hover:border-transparent aria-font"
+                  border-2 border-white px-5 py-2.5 text-white
+                  transition-all duration-300 aria-font"
               >
                 <span className="text-[17px] font-medium leading-tight sm:text-[18px] md:text-[20px] transition-transform duration-300 group-hover:-translate-x-1">
                   Direct GuideStar Profile Link
                 </span>
 
                 <ArrowRight
-                  className="h-8 w-8 translate-x-2 opacity-0 text-[#2ea3f2] transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                  className="h-8 w-8 translate-x-2 opacity-0 text-white transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
                   strokeWidth={2}
                 />
               </Link>
@@ -93,7 +101,10 @@ const Footer: React.FC = () => {
 
             <p>
               <span className="font-[500] text-[22px]">
-                {siteConfig.name} EIN: {isPending('ein') ? null : siteConfig.ein}
+                {siteConfig.name} EIN:{' '}
+                {isPending('ein') ? null : (
+                  <span className="whitespace-nowrap">{siteConfig.ein}</span>
+                )}
               </span>
               {isPending('ein') && <PendingNote />}
             </p>
@@ -125,7 +136,7 @@ const Footer: React.FC = () => {
                     href={link.href}
                     target={isExternal ? '_blank' : undefined}
                     rel={isExternal ? 'noopener noreferrer' : undefined}
-                    className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[16px] font-[500]"
+                    className="hover:underline text-[16px] font-[500]"
                   >
                     {link.name}
                   </Link>
@@ -172,26 +183,25 @@ const Footer: React.FC = () => {
                 },
               ].map((link) => (
                 <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[16px] font-[500]"
-                  >
+                  <Link href={link.href} className="hover:underline text-[16px] font-[500]">
                     {link.name}
                   </Link>
                 </li>
               ))}
-              <li>
-                {/* Persistent consent re-entry point (withdrawing consent must
+              {GTM_ID.trim() !== '' && (
+                <li>
+                  {/* Persistent consent re-entry point (withdrawing consent must
                     stay as easy as giving it): reopens the preferences modal
                     the cookie-consent banner registers on window. */}
-                <button
-                  type="button"
-                  onClick={() => window.openCookiePreferences?.()}
-                  className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[16px] font-[500]"
-                >
-                  Cookie Preferences
-                </button>
-              </li>
+                  <button
+                    type="button"
+                    onClick={() => window.openCookiePreferences?.()}
+                    className="hover:underline text-[16px] font-[500]"
+                  >
+                    Cookie Preferences
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
         </div>
@@ -202,7 +212,7 @@ const Footer: React.FC = () => {
 
           <div className="space-y-4 text-sm">
             <div className="flex items-start gap-3">
-              <Mail className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
+              <Mail className="w-10 h-10 text-white flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-[500] text-[22px]">E-mail</p>
                 {isPending('email') ? (
@@ -210,7 +220,7 @@ const Footer: React.FC = () => {
                 ) : (
                   <a
                     href={mailtoHref()}
-                    className="aria-font font-[500] text-[15px] hover:text-cyan-400 transition-colors break-all"
+                    className="aria-font font-[500] text-[15px] hover:underline break-all"
                   >
                     {siteConfig.contactEmail}
                   </a>
@@ -229,7 +239,7 @@ const Footer: React.FC = () => {
             */}
             {isPending('phone') && (
               <div className="flex items-start gap-3">
-                <Phone className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
+                <Phone className="w-10 h-10 text-white flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-[500] text-[22px]">Call Us Today</p>
                   <PendingNote />
@@ -239,12 +249,12 @@ const Footer: React.FC = () => {
 
             {siteConfig.phone.tel.trim() && siteConfig.phone.display.trim() && (
               <div className="flex items-start gap-3">
-                <Phone className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
+                <Phone className="w-10 h-10 text-white flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-[500] text-[22px]">Call Us Today</p>
                   <a
                     href={`tel:${siteConfig.phone.tel.trim()}`}
-                    className="aria-font font-[500] text-[16px] hover:text-cyan-400 transition-colors"
+                    className="aria-font font-[500] text-[16px] hover:underline"
                   >
                     {siteConfig.phone.display}
                   </a>
@@ -254,7 +264,7 @@ const Footer: React.FC = () => {
 
             {isPending('address') && (
               <div className="flex items-start gap-3">
-                <MapPin className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
+                <MapPin className="w-10 h-10 text-white flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-[500] text-[22px]">Address</p>
                   <PendingNote />
@@ -270,7 +280,7 @@ const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="flex items-start gap-3 hover:opacity-80 transition-opacity"
               >
-                <MapPin className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
+                <MapPin className="w-10 h-10 text-white flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-[500] text-[22px]">{address.label}</p>
                   <p className="aria-font font-[500] text-[16px]">
@@ -305,7 +315,7 @@ const Footer: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="bg-orange-500 p-2 rounded-full hover:bg-orange-600 transition-colors"
+                    className="bg-[#222120] p-2 rounded-[3px] hover:bg-black transition-colors"
                   >
                     <Icon className="w-6 h-6 text-white" />
                   </a>
@@ -317,7 +327,7 @@ const Footer: React.FC = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="aria-font mt-12 py-6 px-4 border-t border-gray-800 text-center text-[18px] font-[500] w-full">
+      <div className="aria-font mt-12 py-6 px-4 border-t border-white/40 text-center text-[18px] font-[500] w-full">
         <p>
           © {currentYear} All Rights Are Reserved by {siteConfig.name}
           {taxStatusLabel ? ` ${taxStatusLabel}` : ''}
@@ -326,19 +336,24 @@ const Footer: React.FC = () => {
               KEEP when customizing this template (the surrounding copyright
               text above is placeholder). */}
           {' | Supported by '}
-          <Link
-            href={siteConfig.supportedBy.url}
-            className="underline text-[#2EA3F2] hover:text-[#2EA3F2] transition-colors"
-          >
+          <Link href={siteConfig.supportedBy.url} className="underline hover:no-underline">
             {siteConfig.supportedBy.name}
           </Link>
+          {manageHref && (
+            <>
+              {' | '}
+              {/* FFC footer standard: "Manage this site" goes to this site's own
+                  repository README, which explains how the charity's team edits
+                  the site. Keep it when customizing. */}
+              <a href={manageHref} rel="noopener" className="underline hover:no-underline">
+                {MANAGE_THIS_SITE_TEXT}
+              </a>
+            </>
+          )}
           {siteConfig.parentOrg && (
             <>
               {' | A project of '}
-              <Link
-                href={siteConfig.parentOrg.url}
-                className="underline text-[#2EA3F2] hover:text-[#2EA3F2] transition-colors"
-              >
+              <Link href={siteConfig.parentOrg.url} className="underline hover:no-underline">
                 {siteConfig.parentOrg.name}
               </Link>
             </>

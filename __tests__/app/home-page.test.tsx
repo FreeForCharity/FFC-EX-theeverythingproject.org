@@ -15,11 +15,14 @@ describe('HomePage (app/home-page)', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: 'Our Mission' })).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: 'Donate' }).length).toBeGreaterThan(0)
-    expect(screen.getAllByRole('link', { name: 'Volunteer' }).length).toBeGreaterThan(0)
+    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact-us')
   })
 
   it('should render the program areas', () => {
     render(<HomePage />)
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'The Tools of Prosperity' })
+    ).toBeInTheDocument()
     for (const program of ['Education', 'Cultivation', 'Infrastructure', 'Quality Life']) {
       expect(screen.getByText(program)).toBeInTheDocument()
     }
@@ -50,5 +53,19 @@ describe('HomePage (app/home-page)', () => {
       'href',
       '/crayon-drive-photo-album'
     )
+    expect(screen.getByRole('link', { name: 'View Album' })).toHaveAttribute(
+      'href',
+      '/crayon-drive-photo-album'
+    )
+  })
+
+  it('should offer the message and email-list sections as email links', () => {
+    render(<HomePage />)
+    for (const name of ['Email Us', 'Subscribe by email']) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute(
+        'href',
+        expect.stringMatching(/^mailto:/)
+      )
+    }
   })
 })

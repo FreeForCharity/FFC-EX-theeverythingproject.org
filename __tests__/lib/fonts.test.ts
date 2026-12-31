@@ -18,6 +18,8 @@ describe('lib/fonts', () => {
       'faunaOne',
       'montserrat',
       'cinzel',
+      'lora',
+      'oswald',
     ]
 
     for (const name of expectedExports) {
@@ -31,12 +33,12 @@ describe('lib/fonts', () => {
   })
 
   it('should configure all fonts with swap display', () => {
-    expect(fontsSource.match(/display:\s*'swap'/g)).toHaveLength(8)
+    expect(fontsSource.match(/display:\s*'swap'/g)).toHaveLength(10)
   })
 
   it('should point every font at a committed woff2 file', () => {
     const files = [...fontsSource.matchAll(/'\.\.\/fonts\/([\w-]+\.woff2)'/g)].map((m) => m[1])
-    expect(files).toHaveLength(9)
+    expect(files).toHaveLength(11)
     for (const file of files) {
       expect(fs.existsSync(path.join(__dirname, '../../src/fonts', file))).toBe(true)
     }
@@ -52,6 +54,8 @@ describe('lib/fonts', () => {
       '--font-fauna-one',
       '--font-montserrat',
       '--font-cinzel',
+      '--font-lora',
+      '--font-oswald',
     ]
 
     for (const variable of expectedVariables) {

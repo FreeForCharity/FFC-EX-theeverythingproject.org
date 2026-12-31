@@ -13,3 +13,5 @@ All are licensed under the [SIL Open Font License 1.1](https://openfontlicense.o
 | `fauna-one-400.woff2`              | Fauna One             |
 | `montserrat-400-700.woff2`         | Montserrat (variable) |
 | `cinzel-400-700.woff2`             | Cinzel (variable)     |
+| `lora-400-700.woff2`               | Lora (variable)       |
+| `oswald-200-700.woff2`             | Oswald (variable)     |
