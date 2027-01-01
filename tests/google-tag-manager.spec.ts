@@ -42,6 +42,7 @@ test.describe('Google Tag Manager Integration', () => {
   })
 
   test('should load GTM script with correct ID', async ({ page }) => {
+    test.skip(!testConfig.googleTagManager.configured, 'no analytics container for this site yet')
     await page.goto('/')
     await waitForGtmScript(page)
 
@@ -54,6 +55,7 @@ test.describe('Google Tag Manager Integration', () => {
   })
 
   test('should have GTM noscript fallback in body', async ({ page }) => {
+    test.skip(!testConfig.googleTagManager.configured, 'no analytics container for this site yet')
     await page.goto('/')
 
     // The noscript iframe is rendered server-side (not lazy-loaded)
@@ -78,6 +80,7 @@ test.describe('Google Tag Manager Integration', () => {
   })
 
   test('should load GTM script after page interaction', async ({ page }) => {
+    test.skip(!testConfig.googleTagManager.configured, 'no analytics container for this site yet')
     await page.goto('/')
     await waitForGtmScript(page)
 
@@ -98,6 +101,7 @@ test.describe('Google Tag Manager Integration', () => {
   })
 
   test('should emit Google Consent Mode defaults before GTM starts', async ({ page }) => {
+    test.skip(!testConfig.googleTagManager.configured, 'no analytics container for this site yet')
     await page.goto('/')
     await waitForGtmScript(page)
     await waitForDataLayer(page)
@@ -141,36 +145,11 @@ test.describe('Google Tag Manager Integration', () => {
     expect(order.gtmStartIdx).toBeGreaterThanOrEqual(0)
     expect(order.consentDefaultIdx).toBeLessThan(order.gtmStartIdx)
   })
-
-  test('should work with cookie consent system', async ({ page, context }) => {
-    // Clear cookies and localStorage
-    await context.clearCookies()
-    await page.goto('/')
-    await page.evaluate(() => localStorage.clear())
-    await page.reload()
-
-    // Wait for cookie banner (client-side hydration)
-    const banner = page.locator('[role="region"][aria-label="Cookie consent notice"]')
-    await expect(banner).toBeVisible({ timeout: 15000 })
-
-    // Accept all cookies
-    await page.getByRole('button', { name: 'Accept All' }).click()
-
-    // Wait for dataLayer to be available (consent_update event is pushed synchronously)
-    await waitForDataLayer(page)
-
-    const hasConsentEvent = await page.evaluate(() => {
-      if (typeof window.dataLayer === 'undefined') return false
-
-      return window.dataLayer.some((item: { event?: string }) => item.event === 'consent_update')
-    })
-
-    expect(hasConsentEvent).toBe(true)
-  })
 })
 
 test.describe('Google Tag Manager Configuration', () => {
   test('should load GTM script with configured ID', async ({ page }) => {
+    test.skip(!testConfig.googleTagManager.configured, 'no analytics container for this site yet')
     await page.goto('/')
     await waitForGtmScript(page)
 

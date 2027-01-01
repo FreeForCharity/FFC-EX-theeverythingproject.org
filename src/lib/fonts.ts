@@ -62,3 +62,17 @@ export const cinzel = localFont({
   preload: false,
   weight: '400 700',
 })
+
+export const lora = localFont({
+  src: '../fonts/lora-400-700.woff2',
+  display: 'swap',
+  variable: '--font-lora',
+  weight: '400 700',
+})
+
+export const oswald = localFont({
+  src: '../fonts/oswald-200-700.woff2',
+  display: 'swap',
+  variable: '--font-oswald',
+  weight: '200 700',
+})

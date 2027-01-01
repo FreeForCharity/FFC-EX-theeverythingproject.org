@@ -30,7 +30,7 @@ describe('siteConfig contract', () => {
     expect(siteConfig).toMatchObject({
       name: 'The Everything Project',
       tagline: 'Humanitarian Aid for Isle Idjwi',
-      url: 'https://freeforcharity.github.io',
+      url: 'https://theeverythingproject.org',
       twitterHandle: '@TheEver09371964',
       contactEmail: 'everythingprojectusa@gmail.com',
       themeColor: '#ff6900',
@@ -50,12 +50,15 @@ describe('siteConfig contract', () => {
     // canonical SiteConfig (guidestar.profileUrl / directProfileUrl,
     // phone.display / phone.tel, addresses[].mapUrl, supportedBy.hubUrl).
     // The EIN is published on the charity's own site and ProPublica confirms
-    // it as a 501(c)(3). No Candid/GuideStar profile has been provided, so
-    // both GuideStar URLs stay empty and 'guidestar' is pending.
+    // it as a 501(c)(3). Candid lists the charity under the same EIN, but its
+    // seal has expired, so only the direct profile link is set.
     expect(siteConfig.ein).toBe('85-4043819')
     expect(siteConfig.taxStatusLabel).toBe('a US 501c3 Non Profit')
-    expect(siteConfig.guidestar).toEqual({ profileUrl: '', directProfileUrl: '' })
-    expect(siteConfig.pending).toEqual(['guidestar', 'team'])
+    expect(siteConfig.guidestar).toEqual({
+      profileUrl: '',
+      directProfileUrl: 'https://app.candid.org/profile/14003125',
+    })
+    expect(siteConfig.pending).toEqual(['team'])
     expect(siteConfig.phone).toEqual({
       display: '(978) 254-3327',
       tel: '9782543327',
@@ -83,10 +86,10 @@ describe('siteConfig contract', () => {
     // canonicalPath() owns the trailingSlash policy; siteUrl() applies both.
     expect(canonicalPath('/')).toBe('/')
     expect(canonicalPath('/privacy-policy')).toBe('/privacy-policy/')
-    expect(siteUrl('/')).toBe('https://freeforcharity.github.io/')
-    expect(siteUrl('/privacy-policy')).toBe('https://freeforcharity.github.io/privacy-policy/')
+    expect(siteUrl('/')).toBe('https://theeverythingproject.org/')
+    expect(siteUrl('/privacy-policy')).toBe('https://theeverythingproject.org/privacy-policy/')
     // Files are served verbatim and must not gain a slash.
-    expect(siteUrl('/sitemap.xml')).toBe('https://freeforcharity.github.io/sitemap.xml')
+    expect(siteUrl('/sitemap.xml')).toBe('https://theeverythingproject.org/sitemap.xml')
     expect(() => siteUrl('privacy-policy')).toThrow(TypeError)
     expect(() => siteUrl('//example.com')).toThrow(TypeError)
     expect(() => canonicalPath('//example.com')).toThrow(TypeError)
@@ -97,12 +100,12 @@ describe('siteConfig contract', () => {
 
     expect(sitePath('/')).toBe('/FFC-EX-theeverythingproject.org/')
     expect(sitePath('/privacy-policy')).toBe('/FFC-EX-theeverythingproject.org/privacy-policy')
-    expect(siteUrl('/')).toBe('https://freeforcharity.github.io/FFC-EX-theeverythingproject.org/')
+    expect(siteUrl('/')).toBe('https://theeverythingproject.org/FFC-EX-theeverythingproject.org/')
     expect(siteUrl('/privacy-policy')).toBe(
-      'https://freeforcharity.github.io/FFC-EX-theeverythingproject.org/privacy-policy/'
+      'https://theeverythingproject.org/FFC-EX-theeverythingproject.org/privacy-policy/'
     )
     expect(siteUrl('/sitemap.xml')).toBe(
-      'https://freeforcharity.github.io/FFC-EX-theeverythingproject.org/sitemap.xml'
+      'https://theeverythingproject.org/FFC-EX-theeverythingproject.org/sitemap.xml'
     )
   })
 

@@ -2,8 +2,7 @@
 
 The static Next.js export of theeverythingproject.org, migrated from WordPress in
 [#15: convert WordPress capture to static routes](https://github.com/FreeForCharity/FFC-EX-theeverythingproject.org/pull/15). It is served at
-<https://freeforcharity.github.io/FFC-EX-theeverythingproject.org/>. The live domain still points at
-the WordPress original on Hostinger. Tracking:
+<https://theeverythingproject.org/>. Tracking:
 [#17: Wave-1 migration tracking](https://github.com/FreeForCharity/FFC-EX-theeverythingproject.org/issues/17).
 
 See **AGENTS.md** for the template reference (architecture, commands, conventions) and
@@ -29,8 +28,7 @@ Read it before picking up any task.
 ## Hard Rules
 
 - **No `public/CNAME`, DNS, Cloudflare, or custom-domain change without explicit authorization.**
-  Adding `public/CNAME` is the cutover trigger: it flips `basePath` and must land together with the
-  DNS switch. See [#37: cutover](https://github.com/FreeForCharity/FFC-EX-theeverythingproject.org/issues/37).
+  Removing or changing `public/CNAME` flips `basePath` and breaks the live site. See [#37: cutover](https://github.com/FreeForCharity/FFC-EX-theeverythingproject.org/issues/37).
 - **Do not recapture, reconvert, or rebuild the migration.**
 
 ## Protected Decisions
@@ -43,7 +41,6 @@ These were deliberate choices in the migration PR. Do not "fix" them:
    [#35: restore online giving via PayPal](https://github.com/FreeForCharity/FFC-EX-theeverythingproject.org/issues/35).
 4. The EIN (`85-4043819`) and 501(c)(3) status are asserted only because the charity publishes the
    EIN and ProPublica confirms it. No GuideStar profile is shown until the charity provides one.
-5. No production `CNAME`.
 
 ## Comments
 
@@ -77,10 +74,7 @@ pnpm run check:site-config
 ## Known Gotchas
 
 - `next build` type-checks test files. Jest and jest-axe types live in `types/*.d.ts`.
-- **Link Check (soft fail)** is red on `main`: `siteConfig.url` is the bare
-  `freeforcharity.github.io` origin, which 404s. Tracked in
-  [#32: SEO metadata and link integrity](https://github.com/FreeForCharity/FFC-EX-theeverythingproject.org/issues/32).
-- DNS for this domain is on Hostinger, not Cloudflare, so Cloudflare tooling does not apply.
+- DNS for this domain is in Free For Charity's Cloudflare account.
 
 ---
 

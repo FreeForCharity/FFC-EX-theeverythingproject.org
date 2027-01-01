@@ -40,7 +40,7 @@ export default function Error({
           </h1>
           <p className="mb-[20px] pb-[10px] text-[14px] font-[500] leading-[25px] text-[#666]">
             This page did not load correctly. The problem is on our side, not yours. You can try
-            again, or return to the {siteConfig.name} home page.
+            again, or return to our home page.
           </p>
 
           <div className="flex flex-wrap items-center gap-[16px] mb-[30px]">

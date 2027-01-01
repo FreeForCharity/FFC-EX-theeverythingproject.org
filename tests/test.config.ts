@@ -11,6 +11,8 @@
  * 3. Maintain a single source of truth for test expectations
  */
 
+import { GTM_ID } from '../src/lib/analytics.config'
+
 export const testConfig = {
   /**
    * Social Media Links Configuration
@@ -53,7 +55,8 @@ export const testConfig = {
    * Used in: tests/google-tag-manager.spec.ts
    */
   googleTagManager: {
-    id: 'GTM-TQ5H8HPR',
+    id: GTM_ID.trim(),
+    configured: GTM_ID.trim() !== '',
   },
 
   /**
